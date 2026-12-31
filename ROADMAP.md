@@ -57,6 +57,23 @@ All four datasets are still offered by their authors. None is a direct download:
 
 **Novel angle to stress in the report:** measuring how well heatmaps match the real manipulated region using FF++ masks, not just showing heatmaps.
 
+#### What the heatmaps mean
+
+A heatmap shows which parts of the face pushed the model towards "fake". Here the mouth was faked, and the heatmap is hottest there.
+
+![A drawn face with a faked mouth area, its heatmap, and the heatmap placed over the face with the mouth in red](docs/images/heatmap_how_to_read.png)
+
+A correct answer is not enough, because the model may be looking at the wrong thing. So each heatmap is compared with the mask, which marks the pixels that were really changed:
+
+- **IoU:** area shared by the heatmap and the mask, divided by the total area they cover. 1 is a perfect match, 0 is no overlap. The heatmap is first cut at a threshold (50% of its peak in this example).
+- **Pointing game:** a hit if the hottest point falls inside the mask, otherwise a miss.
+
+![Two cases where the model correctly says fake. In the first the heatmap covers the faked mouth, IoU 0.76, hit. In the second it covers a window in the background, IoU 0, miss](docs/images/heatmap_vs_mask.png)
+
+Both rows give the right answer, but only the first is right for the right reason. The second model relied on the background, so it is likely to fail on new videos.
+
+*These are drawn illustrations with made-up heatmaps, not results from the trained model. They will be joined by real outputs in weeks 9-10, within the dataset terms.*
+
 ### Summer break (about May to Jul 2027)
 
 - Write a short paper: baseline + explanation-vs-mask evaluation. Target an IEEE or Scopus-indexed conference your guide approves.
