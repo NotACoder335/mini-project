@@ -25,6 +25,8 @@ All four datasets are still offered by their authors. None is a direct download:
 
 **Rules for all datasets:** research use under each dataset's terms, cite each dataset's paper, never commit videos or face crops to this repo, and never publish frames of identifiable people beyond what the dataset terms allow.
 
+**Kaggle copies (checked 31 Dec 2026):** unofficial uploads of the [FaceForensics++ c23 videos](https://www.kaggle.com/datasets/xdxd003/ff-c23/versions/1) and [Celeb-DF v2](https://www.kaggle.com/datasets/reubensuju/celeb-df-v2) exist. Use them only as a stopgap, with the guide's approval, and still send the official requests. The FaceForensics++ copy does not list the manipulation masks, which S6 needs. DFDC has an official [Kaggle competition page](https://www.kaggle.com/c/deepfake-detection-challenge). No FakeAVCeleb copy was found. Request steps are in [MILESTONES.md](MILESTONES.md).
+
 **Fallback if a request is slow:** start the pipeline on FaceForensics++ c23 only. Celeb-DF and DFDC are not needed until S7.
 
 ---
