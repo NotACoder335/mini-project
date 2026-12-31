@@ -2,7 +2,9 @@
 
 S6 mini project (2027) that grows into the S7 and S8 final-year project.
 
-**Backing IEEE paper:** [FaceForensics++: Learning to Detect Manipulated Facial Images](https://ieeexplore.ieee.org/document/9010912), Rössler, Cozzolino, Verdoliva, Riess, Thies, Nießner, ICCV 2019, DOI 10.1109/ICCV.2019.00009.
+**Backing IEEE paper (journal, published 14 Aug 2025):** [Advancing Generalization in Deepfake Detection: Supervised Contrastive Representation Learning With Dual Stream Spatio-Temporal Features](https://ieeexplore.ieee.org/document/11124838), Sangho Son and Wooju Kim, IEEE Access vol. 13, pp. 148646-148667 (open access), DOI 10.1109/ACCESS.2025.3598782. It trains a dual-stream model (I3D for motion, 2D ResNet for frames) with supervised contrastive learning and tests it across FaceForensics++, Celeb-DF and DFDC, with explainability analysis. It is our main baseline for the cross-dataset work in S7 and S8.
+
+**Dataset paper:** FaceForensics++ (Rössler et al., ICCV 2019) defines the main dataset and its split. It is a conference paper, so it is cited for the dataset only, not as the backing paper.
 
 **One-line goal:** detect face-manipulated videos, show *why* a video was flagged, and keep working on deepfake methods the model never saw in training.
 
@@ -66,6 +68,7 @@ All four datasets are still offered by their authors. None is a direct download:
 
 1. **Temporal model:** add a sequence head (GRU or a small Transformer over frame features) and compare with frame averaging.
 2. **Cross-dataset test:** train on FF++, test on Celeb-DF v2 and a DFDC subset. Expect a large drop; measuring it is the point.
+   Compare against the backing paper's dual-stream contrastive model on the same protocol.
 3. **Robustness:** test on c40 (heavier compression) and common edits (resize, blur).
 4. **Leave-one-method-out:** train on three FF++ methods, test on the fourth.
 5. Phase-1 review: report, results, plan for S8.
@@ -76,7 +79,7 @@ All four datasets are still offered by their authors. None is a direct download:
 
 **Aim:** a method that generalises better, plus a usable system.
 
-1. **Generalisation method** (pick one with your guide): blending-artefact augmentation (self-blended images) or self-supervised pretraining on real faces. Show the cross-dataset gain over S7.
+1. **Generalisation method** (pick one with your guide): supervised contrastive training as in the backing paper, blending-artefact augmentation (self-blended images), or self-supervised pretraining on real faces. Show the cross-dataset gain over S7 and over the backing paper's reported results.
 2. **Audio-visual check:** use FakeAVCeleb to flag lip-sync and voice mismatch alongside the visual score.
 3. **Light model:** distil to MobileNet or EfficientNet-Lite, quantise, export to ONNX or TFLite; measure speed on a phone or laptop CPU.
 4. **System:** FastAPI backend + web or mobile front end showing score, heatmaps and the reason.
@@ -111,7 +114,8 @@ All four datasets are still offered by their authors. None is a direct download:
 
 ## 6. Key references
 
-- Rössler et al., FaceForensics++, ICCV 2019 — [IEEE Xplore](https://ieeexplore.ieee.org/document/9010912)
+- Son and Kim, Advancing Generalization in Deepfake Detection, IEEE Access, 2025 (backing paper) — [IEEE Xplore](https://ieeexplore.ieee.org/document/11124838)
+- Rössler et al., FaceForensics++, ICCV 2019 (dataset paper) — [IEEE Xplore](https://ieeexplore.ieee.org/document/9010912)
 - Celeb-DF v2 — [project repository](https://github.com/yuezunli/celeb-deepfakeforensics)
 - DFDC — [Meta dataset page](https://ai.meta.com/datasets/dfdc/)
 - FakeAVCeleb — [project repository](https://github.com/DASH-Lab/FakeAVCeleb)

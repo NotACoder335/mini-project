@@ -6,7 +6,9 @@ Guidance for Claude (and any AI assistant) working in this repository.
 
 **Explainable deepfake video detection that generalises across datasets.** B.Tech AI & ML mini project (S6, 2027) that continues as the final-year project (S7, S8).
 
-- Backing IEEE paper: FaceForensics++ (Rössler et al., ICCV 2019), https://ieeexplore.ieee.org/document/9010912
+- Backing IEEE paper (journal, Aug 2025): Son and Kim, "Advancing Generalization in Deepfake Detection: Supervised Contrastive Representation Learning With Dual Stream Spatio-Temporal Features", IEEE Access vol. 13, DOI 10.1109/ACCESS.2025.3598782, https://ieeexplore.ieee.org/document/11124838
+- Dataset paper: FaceForensics++ (Rössler et al., ICCV 2019), https://ieeexplore.ieee.org/document/9010912. Cite it for the dataset only.
+- Paper rule: any paper used as backing must be an IEEE journal or Transactions article published in Dec 2024 or later, not a conference paper.
 - Full plan, datasets and timeline: see `ROADMAP.md`. Keep it updated when the plan changes.
 - **Current phase:** S6 setup (dataset requests, environment, literature review).
 
