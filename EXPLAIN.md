@@ -122,7 +122,7 @@ The higher loss pushes the network to fix the bad arrangement.
 
 The paper's own example for the GMM weight: with $\alpha_{GMM} = 0.4$ and $S = 0.2$, the weight is $0.4 + 0.6 \times 0.2 = 0.52$.
 
-**Total loss (Eq. 12):** $L_{total} = L_{SupCon\_Domain\_GMM} + \lambda_1 \cdot L_{MMD}$
+**Total loss (Eq. 12):** $L_{total} = L_{weighted} + \lambda_1 \cdot L_{MMD}$, where $L_{weighted}$ is the contrastive loss with the domain and GMM weights applied (Eq. 9)
 
 ### Step 4: Classifier
 
